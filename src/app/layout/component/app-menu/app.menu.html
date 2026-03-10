@@ -1,0 +1,33 @@
+@if (devMode) {
+    <div class="flex border-b border-surface mb-2 mx-3">
+        <button
+            class="flex-1 py-2 text-sm font-medium border-b-2 transition-colors cursor-pointer"
+            [class.border-primary]="activeMenu() === 'app'"
+            [class.text-primary]="activeMenu() === 'app'"
+            [class.border-transparent]="activeMenu() !== 'app'"
+            [class.text-muted-color]="activeMenu() !== 'app'"
+            (click)="activeMenu.set('app')"
+        >
+            <i class="pi pi-check-square mr-1"></i> Mi App
+        </button>
+        <button
+            class="flex-1 py-2 text-sm font-medium border-b-2 transition-colors cursor-pointer"
+            [class.border-primary]="activeMenu() === 'template'"
+            [class.text-primary]="activeMenu() === 'template'"
+            [class.border-transparent]="activeMenu() !== 'template'"
+            [class.text-muted-color]="activeMenu() !== 'template'"
+            (click)="activeMenu.set('template')"
+        >
+            <i class="pi pi-palette mr-1"></i> Plantilla
+        </button>
+    </div>
+}
+<ul class="layout-menu">
+    @for (item of currentModel(); track item.label) {
+        @if (!item.separator) {
+            <li app-menuitem [item]="item" [root]="true"></li>
+        } @else {
+            <li class="menu-separator"></li>
+        }
+    }
+</ul>
